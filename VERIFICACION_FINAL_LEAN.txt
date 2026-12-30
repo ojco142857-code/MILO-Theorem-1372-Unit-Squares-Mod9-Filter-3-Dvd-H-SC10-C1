@@ -1,0 +1,37 @@
+VERIFICACION FORMAL EN LEAN 4.36.0 + MATHLIB — TEOREMA #1372 DE MILO
+=====================================================================
+
+Identificador del Índice Maestro : Teorema #1372
+Declaración Lean 4               : MILO.SC10Mod9.cuadrados
+Sección MILO                     : Sección 8.104
+Fuente original                  : FORMAL_N3/SC10Mod9_8_104.lean (L7)
+Carpeta del paquete              : 155_Teorema_1372_Cuadrados_Mod9_SC10
+Toolchain                        : leanprover/lean4:v4.36.0
+Modo de compilación              : Serie estricto (LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0)
+
+RESULTADO DE COMPILACIÓN (verificacion_lean_registro.txt):
+- Teorema1372CuadradosMod9SC10.lean           : EXIT_CODE_1 = 0
+- Teorema1372CuadradosMod9SC10Verificado.lean : EXIT_CODE_2 = 0
+- sorry / admit                               : 0
+- sorryAx                                     : 0
+- native_decide                               : 0 (no utilizado)
+
+AXIOMAS (#print axioms):
+1. MILO.SC10Mod9.cuadrados
+   -> [propext, Classical.choice, Quot.sound]
+2. MILO.SC10Mod9.Verificado1372.motor_1_equivalencia_y_clasificacion_cuadrados_mod9
+   -> [propext, Classical.choice, Quot.sound]
+3. MILO.SC10Mod9.Verificado1372.motor_2_puente_filtro_3_divide_h_SC10
+   -> [propext, Classical.choice, Quot.sound]
+4. MILO.SC10Mod9.Verificado1372.motor_3_estructura_unidades_ZMod9
+   -> [propext, Classical.choice, Quot.sound]
+5. MILO.SC10Mod9.Verificado1372.motor_4_testigo_181_y_necesidad
+   -> [propext, Quot.sound]
+6. MILO.SC10Mod9.Verificado1372.teorema_maestro_1372
+   -> [propext, Classical.choice, Quot.sound]
+
+VERIFICACIÓN INDEPENDIENTE EN SYMPY:
+- Espectro de cuadrados en Z/9Z: {0:0, 1:1, 2:4, 3:0, 4:7, 5:7, 6:0, 7:4, 8:1}.
+- x^2 = 1 en Z/9Z <=> x ∈ {1, 8} (= ±1); (x^2 + 1) mod 9 ∈ {1, 2, 5, 8} nunca coincide con {4, 7}.
+- Testigo concreto: 70^2 % 181 = 13, 13 ≡ 4, 17 ≡ -1, 181 ≡ 1 (mod 9).
+- Estado: SYMPY_ALL_OK.

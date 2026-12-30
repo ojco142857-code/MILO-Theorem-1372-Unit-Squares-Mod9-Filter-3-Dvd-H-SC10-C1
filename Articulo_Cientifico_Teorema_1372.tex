@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\medskip\noindent\textbf{Tabla~\thetablacnt:} #1\par\smallskip
+}
+
+\title{\textbf{Teorema \#1372 de MILO: Cuadrados unitarios en $\mathbb{Z}/9\mathbb{Z}$\\
+y puente al filtro modular $3 \mid h$ en la configuraci\'on \texttt{\#10 SC}}}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{29 de diciembre de 2026 (Honda, Tolima, UTC$-5$)}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Subt\'itulo:} Teorema \#1372 del \'Indice Maestro de MILO (\path{MILO.SC10Mod9.cuadrados}), Secci\'on~8.104.
+
+\begin{abstract}
+En el proyecto MILO sobre cuadrados m\'agicos $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales, estudiamos los filtros modulares en $\mathbb{Z}/9\mathbb{Z}$ aplicados a la configuraci\'on simplemente central \path{#10 SC} dentro de la rama $c = 1$ del Nivel~3 ($N_3$, $\omega(E) = 3$). Presentamos y certificamos formalmente el Teorema~\#1372 (\path{MILO.SC10Mod9.cuadrados}, Secci\'on~8.104), que establece que en $R = \mathbb{Z}/9\mathbb{Z}$ las clases $x = 1$ y $x = -1$ satisfacen $x^2 = 1$. Extendemos este lema fundamental con cuatro motores estructurales verificados en Lean~4.36.0 + Mathlib: (i) equivalencia exacta $x^2 = 1 \iff (x = 1 \lor x = -1)$ y clasificaci\'on completa de todos los cuadrados en $\mathbb{Z}/9\mathbb{Z}$ ($x^2 \in \{0, 1, 4, 7\}$); (ii) puente completo al filtro modular de la Secci\'on~8.104 que fuerza $3 \mid h$ (y $(k + 2 e) \equiv 3 \pmod 6$ cuando $k$ es impar) en $x^2 + r^{4c} = p^h q^{2b}$ bajo $p \equiv 4, 7 \pmod 9$ y $q, r \equiv \pm 1 \pmod 9$; (iii) estructura del grupo de unidades $(\mathbb{Z}/9\mathbb{Z})^\times$ de orden $6$ y orden exacto $3$ de $\{4, 7\}$; y (iv) testigo aritm\'etico $70^2 \equiv 13 \pmod{181}$ junto con contraejemplos de necesidad. Toda la formalizaci\'on compila con cero \path{sorry}, cero \path{sorryAx}, sin \path{native_decide} y verificaci\'on independiente en SymPy.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3 \times 3$, Nivel~3 ($N_3$), Secci\'on~8.104, configuraci\'on \path{#10 SC}, aritm\'etica en $\mathbb{Z}/9\mathbb{Z}$, filtro $3 \mid h$, Lean~4.36.0, Mathlib.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema abierto del cuadrado m\'agico $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, distintos, primitivos y con las ocho sumas m\'agicas iguales a $3 E$) sigue motivando reducciones diof\'anticas y modulares de alta precisi\'on \cite{Bremner1999,Cain2019,RomeYamagishi2023,AuelSinger2024}. En MILO, tras el cierre incondicional de $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$), el Nivel~3 ($N_3$, $\omega(E) = 3$) concentra en la Secci\'on~8.104 \cite{Fuente8104} un filtro modular en $\mathbb{Z}/9\mathbb{Z}$ sobre la ecuaci\'on diof\'antica de \path{#10 SC}:
+\[
+  x^2 + r^{4 c} = p^h q^{2 b}.
+\]
+Cuando $q, r \equiv \pm 1 \pmod 9$, sus potencias pares colapsan a $1 \bmod 9$ gracias al Teorema~\#1372 (\path{cuadrados}), reduciendo la ecuaci\'on a $x^2 + 1 \equiv p^h \pmod 9$. Como las clases $p \equiv 4, 7 \pmod 9$ tienen orden multiplicativo exacto $3$ en $(\mathbb{Z}/9\mathbb{Z})^\times$ y el conjunto $\{x^2 + 1 \bmod 9\} = \{1, 2, 5, 8\}$ es disjunto de $\{4, 7\}$, se concluye incondicionalmente $3 \mid h$.
+
+\medskip
+\noindent\textbf{Enunciado formal del Teorema \#1372 (\path{MILO.SC10Mod9.cuadrados}).}
+En el anillo $R = \mathbb{Z}/9\mathbb{Z}$, para todo $x \in R$:
+\[
+  x = 1 \;\lor\; x = -1 \implies x^2 = 1.
+\]
+
+Complementamos el Teorema~\#1372 con cuatro motores estructurales certificados en el m\'odulo verificado del paquete (\path{Teorema1372CuadradosMod9SC10Verificado.lean}): equivalencia y espectro completo de cuadrados (Motor~1), puente al filtro $3 \mid h$ y clase $3 \bmod 6$ (Motor~2), estructura de $(\mathbb{Z}/9\mathbb{Z})^\times$ (Motor~3), y testigo concreto $181$ con contraejemplos de necesidad (Motor~4).
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\#1372 y sus cuatro motores certifican la caracterizaci\'on completa de los cuadrados en $\mathbb{Z}/9\mathbb{Z}$ y el filtro modular $3 \mid h$ en \path{#10 SC} para $p \equiv 4, 7 \pmod 9$ y $q, r \equiv \pm 1 \pmod 9$. Este resultado \emph{no} cierra por s\'i solo otras clases residuales de $(p, q, r) \bmod 9$, ni el cierre global del Nivel~3 ($N_3$), ni el problema general $9/9$ para $\omega(E) \ge 4$.
+
+\section{Aritm\'etica completa en $\mathbb{Z}/9\mathbb{Z}$ y puente al filtro $3 \mid h$}
+
+La Tabla~1 exhibe el comportamiento exacto de las nueve clases de $R = \mathbb{Z}/9\mathbb{Z}$ bajo elevaci\'on al cuadrado, al cubo y traslaci\'on $x^2 + 1$.
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{r r r r l}
+\hline
+$x \in \mathbb{Z}/9\mathbb{Z}$ & $x^2 \bmod 9$ & $x^2 + 1 \bmod 9$ & $x^3 \bmod 9$ & Papel en $(\mathbb{Z}/9\mathbb{Z})^\times$ \\
+\hline
+$0$ & $0$ & $1$ & $0$ & no unidad \\
+$1$ & $1$ & $2$ & $1$ & unidad de orden $1$ ($x^2 = 1$) \\
+$2$ & $4$ & $5$ & $8$ & generador de orden $6$ \\
+$3$ & $0$ & $1$ & $0$ & no unidad \\
+$4$ & $7$ & $8$ & $1$ & unidad de orden $3$ ($p \in \{4, 7\}$) \\
+$5$ & $7$ & $8$ & $8$ & generador de orden $6$ \\
+$6$ & $0$ & $1$ & $0$ & no unidad \\
+$7$ & $4$ & $5$ & $1$ & unidad de orden $3$ ($p \in \{4, 7\}$) \\
+$8$ ($-1$) & $1$ & $2$ & $8$ & unidad de orden $2$ ($x^2 = 1$) \\
+\hline
+\end{tabular}
+}
+\tablacaption{Tabla completa de potencias en $\mathbb{Z}/9\mathbb{Z}$ (certificada en los Motores~1 y~3 y en SymPy). El conjunto $\{x^2 + 1\} = \{1, 2, 5, 8\}$ es estrictamente disjunto de $\{4, 7\}$.}
+\end{center}
+
+A partir de esta estructura se encadenan los resultados de los Motores~1--4:
+\begin{enumerate}
+  \item \textbf{Caracterizaci\'on exacta (Motor~1):} en $\mathbb{Z}/9\mathbb{Z}$, $x^2 = 1 \iff (x = 1 \lor x = -1)$, y todo cuadrado pertenece a $\{0, 1, 4, 7\}$.
+  \item \textbf{Puente al filtro $3 \mid h$ (Motor~2):} proyectando $x^2 + r^{4c} = p^h q^{2b}$ mediante el homomorfismo can\'onico $\mathbb{Z} \to \mathbb{Z}/9\mathbb{Z}$, el Teorema~\#1372 colapsa $r^{4c} = (r^2)^{2c} = 1$ y $q^{2b} = (q^2)^b = 1$, mientras que $p^3 = 1$ reduce $p^h$ a $p^{h \bmod 3}$. Como $x^2 + 1 \in \{1, 2, 5, 8\}$ nunca iguala a $p^1, p^2 \in \{4, 7\}$, necesariamente $h \bmod 3 = 0$, es decir $3 \mid h$. Si adem\'as $h = k + 2 e$ con $k$ impar, resulta $(k + 2 e) \equiv 3 \pmod 6$.
+  \item \textbf{Grupo de unidades y testigo $181$ (Motores~3 y~4):} el grupo $(\mathbb{Z}/9\mathbb{Z})^\times$ tiene orden $6$ ($u^6 = 1$, $u^3 \in \{1, -1\}$), las clases $\{4, 7\}$ tienen orden exacto $3$, y el testigo concreto de la Secci\'on~8.104 ($70^2 \equiv 13 \pmod{181}$ con $13 \equiv 4$, $17 \equiv -1$, $181 \equiv 1 \pmod 9$) ilustra un triple de primos en el r\'egimen del filtro, mientras $0^2 + 1^4 = 1^1 \cdot 1^2$ prueba que $p \in \{4, 7\} \pmod 9$ es indispensable.
+\end{enumerate}
+
+\section{Alcance aritm\'etico sobre primos $p, q, r \equiv 1 \pmod 4$ y verificaci\'on de \texttt{residuos}}
+
+Dado que en Nivel~3 los tres primos del centro satisfacen $p, q, r \equiv 1 \pmod 4$, sus clases residuales m\'odulo $9$ se describen mediante progresiones aritm\'eticas m\'odulo $36$:
+\begin{itemize}
+  \item $p \equiv 4 \pmod 9 \iff p \equiv 13 \pmod{36}$ (ejemplos: $13, 193, 229, 337, 373, 409$);
+  \item $p \equiv 7 \pmod 9 \iff p \equiv 25 \pmod{36}$ (ejemplos: $61, 97, 241, 277, 313, 349$);
+  \item $q, r \equiv 1 \pmod 9 \iff q, r \equiv 1 \pmod{36}$ (ejemplos: $37, 73, 109, 181, 397, 433$);
+  \item $q, r \equiv -1 \pmod 9 \iff q, r \equiv 17 \pmod{36}$ (ejemplos: $17, 53, 89, 197, 233, 269$).
+\end{itemize}
+Por densidad de Dirichlet sobre $(\mathbb{Z}/36\mathbb{Z})^\times$ ($\varphi(36) = 12$, de los cuales $6$ son $\equiv 1 \pmod 4$), el r\'egimen $p \in \{4, 7\} \pmod 9$ y $q, r \in \{1, -1\} \pmod 9$ cubre una proporci\'on exacta de $(2/6) \cdot (2/6) \cdot (2/6) = 1/27$ de todas las ternas de primos $(p, q, r)$ de Nivel~3, forzando en cada una de ellas la divisibilidad $3 \mid (k_p + 2 e_p)$ y la clase $(k_p + 2 e_p) \equiv 3 \pmod 6$.
+
+Para verificar la disyunci\'on exacta del lema \path{residuos_1372}, basta notar que para todo $p \in \{4, 7\}$ se tiene $\{p^0, p^1, p^2\} = \{1, 4, 7\}$ en $\mathbb{Z}/9\mathbb{Z}$, mientras que $\{x^2 + 1 : x \in \mathbb{Z}/9\mathbb{Z}\} = \{1, 2, 5, 8\}$. La intersecci\'on de ambos conjuntos es exactamente el singulete $\{1\}$:
+\[
+  \{1, 2, 5, 8\} \cap \{1, 4, 7\} = \{1\},
+\]
+que se alcanza \'unicamente para $j = 0$ ($p^0 = 1$) y $x \in \{0, 3, 6\}$ ($x^2 = 0$). En consecuencia, $x^2 + 1 = p^j$ obliga simult\'aneamente a $j = 0$ y a $3 \mid x$.
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+Los dos m\'odulos del paquete fueron compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) con \path{EXIT_CODE_1 = 0} y \path{EXIT_CODE_2 = 0}, cero \path{sorry}, cero \path{sorryAx} y sin \path{native_decide}:
+\begin{itemize}
+  \item \path{Teorema1372CuadradosMod9SC10.lean} (extracto puro del Teorema~\#1372);
+  \item \path{Teorema1372CuadradosMod9SC10Verificado.lean} (Motores~1--4 y \path{teorema_maestro_1372}).
+\end{itemize}
+La Tabla~2 resume las declaraciones verificadas y sus axiomas exactos reportados por \path{#print axioms}.
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{p{5.5cm} p{5.0cm} p{3.5cm}}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas} \\
+\hline
+\path{cuadrados} & Teorema~\#1372: en $\mathbb{Z}/9\mathbb{Z}$, $x = 1 \lor x = -1 \Rightarrow x^2 = 1$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor_1_equivalencia_y_clasificacion_cuadrados_mod9} & Motor~1: $x^2 = 1 \iff x = \pm 1$ y espectro $\{0, 1, 4, 7\}$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor_2_puente_filtro_3_divide_h_SC10} & Motor~2: filtro completo $3 \mid h$ y $(k + 2 e) \equiv 3 \pmod 6$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor_3_estructura_unidades_ZMod9} & Motor~3: orden $6$ de $(\mathbb{Z}/9\mathbb{Z})^\times$ y orden $3$ de $\{4, 7\}$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor_4_testigo_181_y_necesidad} & Motor~4: testigo $181$ y contraejemplos de necesidad. & \path{propext}, \path{Quot.sound} \\
+\path{teorema_maestro_1372} & Ensamblaje maestro del Teorema~\#1372 y sus cuatro motores. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\tablacaption{Correspondencia entre declaraciones Lean~4.36.0 + Mathlib, contenido matem\'atico y axiomas reportados por \path{#print axioms} (\path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}).}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999}
+A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019}
+J.~Cain, \emph{Magic squares of squares}, manuscrito de investigaci\'on, 2019.
+\bibitem{RomeYamagishi2023}
+N.~Rome y S.~Yamagishi, \emph{On the magic square of squares}, preimpreso arXiv:2309.02657, 2023.
+\bibitem{AuelSinger2024}
+A.~Auel y J.~Singer, \emph{Magic squares of squares and rational points on surfaces}, preimpreso, 2024.
+\bibitem{Fuente8104}
+Proyecto MILO, \path{FORMAL_N3/SC10Mod9_8_104.lean} (Secci\'on~8.104, L7--L39), 2026.
+\bibitem{DemoCompleta1372}
+G.~A.~Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema~\#1372 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_1372.pdf}, 2026.
+\end{thebibliography}
+
+\end{document}

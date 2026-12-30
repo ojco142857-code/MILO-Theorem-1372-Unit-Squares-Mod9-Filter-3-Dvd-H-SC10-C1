@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\medskip\noindent\textbf{Tabla~\thetablacnt:} #1\par\smallskip
+}
+
+\title{\textbf{Demostraci\'on completa del Teorema \#1372 de MILO:\\
+Cuadrados unitarios en $\mathbb{Z}/9\mathbb{Z}$ y filtro modular $3 \mid h$ en \texttt{\#10 SC}\\
+(\texttt{MILO.SC10Mod9.cuadrados})}}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{29 de diciembre de 2026 (Honda, Tolima, UTC$-5$)}
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento desarrolla la demostraci\'on completa, rigurosa y autocontenida del \textbf{Teorema~\#1372} del \'Indice Maestro del proyecto MILO (\path{MILO.SC10Mod9.cuadrados}), procedente de \path{FORMAL_N3/SC10Mod9_8_104.lean} (Secci\'on~8.104, l\'inea~7). En el estudio del cuadrado m\'agico $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, distintos, primitivos y con las ocho sumas m\'agicas iguales a $3 E$) dentro del Nivel~3 ($N_3$, $\omega(E) = 3$), la Secci\'on~8.104 analiza la ecuaci\'on $x^2 + r^{4c} = p^h q^{2b}$ en \path{#10 SC} m\'odulo $9$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#1372.}
+En el anillo finito $R = \mathbb{Z}/9\mathbb{Z}$, para todo $x \in R$:
+\[
+  x = 1 \;\lor\; x = -1 \implies x^2 = 1.
+\]
+
+Acompa\~namos el Teorema~\#1372 de cuatro motores estructurales certificados en \path{Teorema1372CuadradosMod9SC10Verificado.lean}:
+\begin{itemize}
+  \item \textbf{Motor 1 (\path{motor_1_equivalencia_y_clasificacion_cuadrados_mod9}):} equivalencia exacta $x^2 = 1 \iff (x = 1 \lor x = -1)$ y clasificaci\'on completa de todos los cuadrados en $\mathbb{Z}/9\mathbb{Z}$ ($x^2 \in \{0, 1, 4, 7\}$).
+  \item \textbf{Motor 2 (\path{motor_2_puente_filtro_3_divide_h_SC10}):} puente completo de la Secci\'on~8.104 demostrando $3 \mid h$ (y $(k + 2 e) \bmod 6 = 3$ cuando $h = k + 2 e$ con $k$ impar) para $x^2 + r^{4c} = p^h q^{2b}$ bajo $p \equiv 4, 7 \pmod 9$ y $q, r \equiv \pm 1 \pmod 9$.
+  \item \textbf{Motor 3 (\path{motor_3_estructura_unidades_ZMod9}):} estructura completa del grupo $(\mathbb{Z}/9\mathbb{Z})^\times$ de orden $6$ y orden multiplicativo exacto $3$ de las clases $\{4, 7\}$.
+  \item \textbf{Motor 4 (\path{motor_4_testigo_181_y_necesidad}):} testigo concreto $70^2 \equiv 13 \pmod{181}$ ($13 \equiv 4$, $17 \equiv -1$, $181 \equiv 1 \pmod 9$) y contraejemplos de necesidad.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\#1372 y sus cuatro motores certifican incondicionalmente la estructura de los cuadrados en $\mathbb{Z}/9\mathbb{Z}$ y el filtro modular $3 \mid h$ en \path{#10 SC} bajo $p \equiv 4, 7 \pmod 9$ y $q, r \equiv \pm 1 \pmod 9$. No cierran por s\'i solos otras clases residuales m\'odulo $9$, ni el cierre global de $N_3$, ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section{Paso 1: Demostraci\'on del Teorema \#1372 y del Motor~1 en $\mathbb{Z}/9\mathbb{Z}$}
+
+Evaluamos directamente el cuadrado $x^2 \bmod 9$ sobre las nueve clases residuales de $R = \mathbb{Z}/9\mathbb{Z}$:
+\begin{align*}
+  0^2 &= 0, & 1^2 &= 1, & 2^2 &= 4, \\
+  3^2 &= 9 \equiv 0, & 4^2 &= 16 \equiv 7, & 5^2 &= 25 \equiv 7, \\
+  6^2 &= 36 \equiv 0, & 7^2 &= 49 \equiv 4, & 8^2 &= (-1)^2 = 64 \equiv 1.
+\end{align*}
+De esta evaluaci\'on exhaustiva se deducen de inmediato:
+\begin{enumerate}
+  \item \textbf{Teorema~\#1372 (\path{cuadrados}):} si $x = 1$ o $x = -1 = 8$ en $\mathbb{Z}/9\mathbb{Z}$, entonces $x^2 = 1$.
+  \item \textbf{Rec\'iproco y espectro completo (Motor~1):} ninguna otra clase en $\{0, 2, 3, 4, 5, 6, 7\}$ cumple $x^2 = 1$, por lo que $x^2 = 1 \iff (x = 1 \lor x = -1)$, y el conjunto exacto de cuadrados en $\mathbb{Z}/9\mathbb{Z}$ es $\{0, 1, 4, 7\}$.
+\end{enumerate}
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{r r r r l}
+\hline
+$x \in \mathbb{Z}/9\mathbb{Z}$ & $x^2 \bmod 9$ & $x^2 + 1 \bmod 9$ & $x^3 \bmod 9$ & Clasificaci\'on en $\mathbb{Z}/9\mathbb{Z}$ \\
+\hline
+$0$ & $0$ & $1$ & $0$ & m\'ultiplo de $3$ (no unidad) \\
+$1$ & $1$ & $2$ & $1$ & unidad de orden $1$ ($x^2 = 1$) \\
+$2$ & $4$ & $5$ & $8$ & generador de orden $6$ \\
+$3$ & $0$ & $1$ & $0$ & m\'ultiplo de $3$ (no unidad) \\
+$4$ & $7$ & $8$ & $1$ & unidad de orden $3$ ($p \in \{4, 7\}$) \\
+$5$ & $7$ & $8$ & $8$ & generador de orden $6$ \\
+$6$ & $0$ & $1$ & $0$ & m\'ultiplo de $3$ (no unidad) \\
+$7$ & $4$ & $5$ & $1$ & unidad de orden $3$ ($p \in \{4, 7\}$) \\
+$8$ & $1$ & $2$ & $8$ & unidad de orden $2$ ($x^2 = 1$) \\
+\hline
+\end{tabular}
+}
+\tablacaption{Evaluaci\'on exhaustiva de $x^2$, $x^2 + 1$ y $x^3$ sobre los $9$ elementos de $\mathbb{Z}/9\mathbb{Z}$.}
+\end{center}
+\hfill $\square$
+
+\section{Paso 2: Estructura de $(\mathbb{Z}/9\mathbb{Z})^\times$ y orden exacto de $\{4, 7\}$ (Motor~3)}
+
+El grupo de unidades $(\mathbb{Z}/9\mathbb{Z})^\times = \{1, 2, 4, 5, 7, 8\}$ tiene orden $\varphi(9) = 6$. Calculando potencias sucesivas en $\mathbb{Z}/9\mathbb{Z}$ (Tabla~2):
+\begin{itemize}
+  \item $1$ tiene orden $1$ ($1^2 = 1$, $1^3 = 1$, $1^6 = 1$);
+  \item $8 = -1$ tiene orden $2$ ($8^2 = 1$, $8^3 = 8 = -1$, $8^6 = 1$);
+  \item $4$ y $7$ tienen orden exacto $3$: $4^1 = 4 \neq 1$, $4^2 = 7 \neq 1$, $4^3 = 64 \equiv 1 \pmod 9$; y $7^1 = 7 \neq 1$, $7^2 = 4 \neq 1$, $7^3 = 343 \equiv 1 \pmod 9$;
+  \item $2$ y $5$ son generadores de orden $6$: $2^2 = 4$, $2^3 = 8 = -1$, $2^6 = 1$; y $5^2 = 7$, $5^3 = 8 = -1$, $5^6 = 1$.
+\end{itemize}
+En particular, para toda unidad $u \in (\mathbb{Z}/9\mathbb{Z})^\times$ se verifica $u^6 = 1$, $u^2 \in \{1, 4, 7\}$ y $u^3 \in \{1, -1\}$, demostrando el \textbf{Motor~3}. \hfill $\square$
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{r r r r r r r}
+\hline
+$u \in (\mathbb{Z}/9\mathbb{Z})^\times$ & $u^1$ & $u^2$ & $u^3$ & $u^4$ & $u^5$ & $u^6$ \\
+\hline
+$1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+$2$ & $2$ & $4$ & $8$ & $7$ & $5$ & $1$ \\
+$4$ & $4$ & $7$ & $1$ & $4$ & $7$ & $1$ \\
+$5$ & $5$ & $7$ & $8$ & $4$ & $2$ & $1$ \\
+$7$ & $7$ & $4$ & $1$ & $7$ & $4$ & $1$ \\
+$8$ & $8$ & $1$ & $8$ & $1$ & $8$ & $1$ \\
+\hline
+\end{tabular}
+}
+\tablacaption{Tabla completa de potencias en el grupo c\'iclico $(\mathbb{Z}/9\mathbb{Z})^\times$ de orden $6$ (certificada en el Motor~3).}
+\end{center}
+
+\section{Paso 3: Puente completo al filtro $3 \mid h$ y clase $3 \bmod 6$ (Motor~2)}
+
+Sean $p, q, r, x \in \mathbb{Z}$ y $h, b, c \in \mathbb{N}$ tales que $(p : R) \in \{4, 7\}$, $(q : R) \in \{1, -1\}$, $(r : R) \in \{1, -1\}$ y
+\[
+  x^2 + r^{4 c} = p^h q^{2 b}.
+\]
+\begin{enumerate}
+  \item Aplicamos el homomorfismo de anillos $\mathbb{Z} \to \mathbb{Z}/9\mathbb{Z}$ (\path{Int.castRingHom R}) para obtener
+  \[
+    (x : R)^2 + (r : R)^{4 c} = (p : R)^h (q : R)^{2 b}.
+  \]
+  \item Usando $4 c = 2 (2 c)$ y el Teorema~\#1372 (\path{cuadrados}), tenemos $(r : R)^{4 c} = ((r : R)^2)^{2 c} = 1^{2 c} = 1$ y $(q : R)^{2 b} = ((q : R)^2)^b = 1^b = 1$. La ecuaci\'on se reduce a
+  \[
+    (x : R)^2 + 1 = (p : R)^h.
+  \]
+  \item Escribimos $h = 3 (h / 3) + (h \bmod 3)$. Como $(p : R) \in \{4, 7\}$ cumple $(p : R)^3 = 1$ (lema \path{cubos_1372}), resulta
+  \[
+    (p : R)^h = \bigl((p : R)^3\bigr)^{h / 3} (p : R)^{h \bmod 3} = (p : R)^{h \bmod 3}.
+  \]
+  \item Por el Paso~1, $(x : R)^2 \in \{0, 1, 4, 7\}$, de donde $(x : R)^2 + 1 \in \{1, 2, 5, 8\}$. Sin embargo, para $j \in \{1, 2\}$ se tiene $(p : R)^j \in \{4, 7\}$, conjunto completamente disjunto de $\{1, 2, 5, 8\}$ (lema \path{residuos_1372}). En efecto, comprobando cada caso de $x \bmod 9$:
+  \begin{align*}
+    x \in \{0, 3, 6\} &\implies x^2 + 1 \equiv 1 \pmod 9 \notin \{4, 7\}, \\
+    x \in \{1, 8\}    &\implies x^2 + 1 \equiv 2 \pmod 9 \notin \{4, 7\}, \\
+    x \in \{2, 7\}    &\implies x^2 + 1 \equiv 5 \pmod 9 \notin \{4, 7\}, \\
+    x \in \{4, 5\}    &\implies x^2 + 1 \equiv 8 \pmod 9 \notin \{4, 7\}.
+  \end{align*}
+  Por tanto $h \bmod 3 = 0$, es decir $3 \mid h$.
+  \item Finalmente, si $h = k + 2 e$ con $k \bmod 2 = 1$, entonces $k + 2 e \equiv 1 \pmod 2$ y $k + 2 e \equiv 0 \pmod 3$. Por el Teorema Chino del Resto sobre $\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$, la \'unica clase simult\'aneamente impar y m\'ultiplo de $3$ es $(k + 2 e) \bmod 6 = 3$ (es decir $h \in \{3, 9, 15, \dots\}$). Esto demuestra el \textbf{Motor~2}.
+\end{enumerate}
+
+\noindent\textbf{Observaci\'on estructural sobre $x \bmod 3$ y densidad de Dirichlet.}
+La intersecci\'on exacta $\{x^2 + 1 : x \in \mathbb{Z}/9\mathbb{Z}\} \cap \{p^0, p^1, p^2\} = \{1, 2, 5, 8\} \cap \{1, 4, 7\} = \{1\}$ muestra adem\'as que la igualdad $(x : R)^2 + 1 = (p : R)^0 = 1$ solo puede realizarse cuando $(x : R)^2 = 0$, es decir cuando $3 \mid x$. La comprobaci\'on directa sobre las $54$ ternas $(x, p, j) \in \mathbb{Z}/9\mathbb{Z} \times \{4, 7\} \times \{0, 1, 2\}$ se reduce a verificar:
+\begin{itemize}
+  \item para $j = 0$, $p^0 = 1$, que coincide con $x^2 + 1 = 1$ exactamente en las $3$ clases $x \in \{0, 3, 6\}$ ($6$ soluciones totales en $p \in \{4, 7\}$);
+  \item para $j = 1$, $p^1 \in \{4, 7\}$, que no coincide con ning\'un elemento de $\{1, 2, 5, 8\}$ ($0$ soluciones entre las $18$ ternas);
+  \item para $j = 2$, $p^2 \in \{7, 4\}$, que tampoco coincide con ning\'un elemento de $\{1, 2, 5, 8\}$ ($0$ soluciones entre las $18$ ternas).
+\end{itemize}
+En t\'erminos de primos de Nivel~3 ($p, q, r \equiv 1 \pmod 4$), las condiciones $p \in \{4, 7\} \pmod 9$ y $q, r \in \{1, -1\} \pmod 9$ corresponden exactamente a las clases $p \equiv 13, 25 \pmod{36}$ y $q, r \equiv 1, 17 \pmod{36}$ (como el testigo $(13, 17, 181)$ del Paso~4), cubriendo una densidad exacta de $(2/6)^3 = 1/27$ sobre las ternas de primos congruentes con $1 \pmod 4$. \hfill $\square$
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{l l l}
+\hline
+\textbf{Congruencia m\'odulo $9$} & \textbf{Progresi\'on m\'odulo $36$ ($1 \bmod 4$)} & \textbf{Primeros primos en la clase} \\
+\hline
+$p \equiv 4 \pmod 9$ & $p \equiv 13 \pmod{36}$ & $13, 193, 229, 337, 373, 409$ \\
+$p \equiv 7 \pmod 9$ & $p \equiv 25 \pmod{36}$ & $61, 97, 241, 277, 313, 349$ \\
+$q, r \equiv 1 \pmod 9$ & $q, r \equiv 1 \pmod{36}$ & $37, 73, 109, 181, 397, 433$ \\
+$q, r \equiv -1 \pmod 9$ & $q, r \equiv 17 \pmod{36}$ & $17, 53, 89, 197, 233, 269$ \\
+\hline
+\end{tabular}
+}
+\tablacaption{Clases de primos $p, q, r \equiv 1 \pmod 4$ cubiertas por el filtro modular del Motor~2 (densidad $1/27$ entre las ternas de Nivel~3).}
+\end{center}
+
+\section{Paso 4: Testigo concreto $181$ y contraejemplos de necesidad (Motor~4)}
+
+El \textbf{Motor~4} (\path{motor_4_testigo_181_y_necesidad}) certifica directamente:
+\begin{enumerate}
+  \item \textbf{Testigo de la Secci\'on~8.104:} para $(p, q, r) = (13, 17, 181)$ (todos primos $\equiv 1 \pmod 4$), se tiene $70^2 = 4\,900 = 27 \cdot 181 + 13$, luego $70^2 \equiv 13 \pmod{181}$, con $13 \equiv 4 \pmod 9$, $17 \equiv -1 \pmod 9$ y $181 \equiv 1 \pmod 9$, mostrando la realizaci\'on no vac\'ia de las hip\'otesis del filtro modular.
+  \item \textbf{Necesidad de $x \in \{1, -1\}$ en el Teorema~\#1372:} en $\mathbb{Z}/9\mathbb{Z}$, $2^2 = 4 \neq 1$ y $4^2 = 7 \neq 1$.
+  \item \textbf{Necesidad de $p \in \{4, 7\} \pmod 9$ en el filtro $3 \mid h$:} para $x = 0$, $r = 1$, $c = 1$, $p = 1$, $h = 1$, $q = 1$, $b = 1$, se cumple $0^2 + 1^4 = 1 = 1^1 \cdot 1^2$ con $q, r \equiv 1 \pmod 9$, pero $3 \nmid 1$.
+\end{enumerate}
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{p{3.2cm} p{4.2cm} p{6.6cm}}
+\hline
+\textbf{Caso} & \textbf{Par\'ametros exactos} & \textbf{Verificaci\'on en $\mathbb{Z}/9\mathbb{Z}$ y $\mathbb{Z}$} \\
+\hline
+Testigo Secci\'on 8.104 & $p = 13,\; q = 17,\; r = 181$ & $70^2 = 27 \cdot 181 + 13$; $13 \equiv 4$, $17 \equiv -1$, $181 \equiv 1 \pmod 9$. \\
+No unidad cuadr\'atica & $x = 2,\; x = 4 \in \mathbb{Z}/9\mathbb{Z}$ & $2^2 = 4 \neq 1$ y $4^2 = 7 \neq 1$ en $\mathbb{Z}/9\mathbb{Z}$. \\
+Necesidad $p \in \{4, 7\}$ & $x = 0,\; p = q = r = h = b = c = 1$ & $0^2 + 1^4 = 1^1 \cdot 1^2$, con $q, r \equiv 1 \pmod 9$, pero $3 \nmid 1$. \\
+\hline
+\end{tabular}
+}
+\tablacaption{Resumen de los testigos y contraejemplos certificados en el Motor~4 (\path{motor_4_testigo_181_y_necesidad}).}
+\end{center}
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+Los dos m\'odulos Lean~4.36.0 + Mathlib del paquete fueron compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+  \item \path{Teorema1372CuadradosMod9SC10.lean} (\path{EXIT_CODE_1 = 0}): extracto autocontenido de \path{cuadrados}.
+  \item \path{Teorema1372CuadradosMod9SC10Verificado.lean} (\path{EXIT_CODE_2 = 0}): los cuatro motores estructurales y \path{teorema_maestro_1372}.
+\end{itemize}
+
+Todas las declaraciones contienen cero \path{sorry}, cero \path{sorryAx} y no emplean \path{native_decide}. La Tabla~5 resume los axiomas exactos certificados en \path{verificacion_lean_registro.txt}.
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{p{6.6cm} p{6.8cm}}
+\hline
+\textbf{Declaraci\'on certificada} & \textbf{Axiomas reportados por Lean 4.36.0} \\
+\hline
+\path{cuadrados} & \path{[propext, Classical.choice, Quot.sound]} \\
+\path{motor_1_equivalencia_y_clasificacion_cuadrados_mod9} & \path{[propext, Classical.choice, Quot.sound]} \\
+\path{motor_2_puente_filtro_3_divide_h_SC10} & \path{[propext, Classical.choice, Quot.sound]} \\
+\path{motor_3_estructura_unidades_ZMod9} & \path{[propext, Classical.choice, Quot.sound]} \\
+\path{motor_4_testigo_181_y_necesidad} & \path{[propext, Quot.sound]} \\
+\path{teorema_maestro_1372} & \path{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+}
+\tablacaption{Resumen de axiomas certificados en \path{verificacion_lean_registro.txt} (\path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, $0$ \path{sorry}, $0$ \path{sorryAx}).}
+\end{center}
+
+\noindent\textbf{Cierre expl\'icito de alcance.}
+El Teorema~\#1372 y \path{teorema_maestro_1372} certifican incondicionalmente los cuadrados unitarios en $\mathbb{Z}/9\mathbb{Z}$, la estructura completa de $(\mathbb{Z}/9\mathbb{Z})^\times$ y el filtro modular $3 \mid h$ (y $(k + 2 e) \equiv 3 \pmod 6$) en \path{#10 SC} para $p \equiv 4, 7 \pmod 9$ y $q, r \equiv \pm 1 \pmod 9$. Permanecen abiertos fuera de este teorema las dem\'as clases residuales m\'odulo $9$, el cierre global de $N_3$ y el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\end{document}

@@ -1,0 +1,18 @@
+LEAN_ACTIVOS: 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== COMPILANDO Teorema1372CuadradosMod9SC10.lean ===
+'MILO.SC10Mod9.cuadrados' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_1: 0
+=== COMPILANDO Teorema1372CuadradosMod9SC10Verificado.lean ===
+'MILO.SC10Mod9.Verificado1372.motor_1_equivalencia_y_clasificacion_cuadrados_mod9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.SC10Mod9.Verificado1372.motor_2_puente_filtro_3_divide_h_SC10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.SC10Mod9.Verificado1372.motor_3_estructura_unidades_ZMod9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.SC10Mod9.Verificado1372.motor_4_testigo_181_y_necesidad' depends on axioms: [propext, Quot.sound]
+'MILO.SC10Mod9.Verificado1372.teorema_maestro_1372' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
